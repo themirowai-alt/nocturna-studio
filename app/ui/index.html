@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocturna Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1C1A33"/><path d="M20.5 8.5a8 8 0 1 0 3 12.6A6.5 6.5 0 0 1 20.5 8.5Z" fill="#8B7CFF"/></svg>
+    <b id="pname">Nocturna Studio</b>
+  </div>
+  <div class="transport">
+    <button class="btn primary icon" id="play" aria-label="Reproducir (Espacio)"><i data-lucide="play"></i></button>
+    <button class="btn icon" id="stop" aria-label="Detener"><i data-lucide="square"></i></button>
+    <div class="seg" role="group" aria-label="Modo de reproduccion">
+      <button data-mode="pattern" aria-pressed="true">Patrón</button>
+      <button data-mode="song" aria-pressed="false">Canción</button>
+    </div>
+    <label class="field">BPM <input id="bpm" type="number" min="50" max="200" step="1"></label>
+    <span class="clock num" id="clock">1.1.1</span>
+  </div>
+  <div class="actions">
+    <button class="btn ghost icon" id="undo" aria-label="Deshacer (Ctrl+Z)"><i data-lucide="undo-2"></i></button>
+    <button class="btn ghost icon" id="redo" aria-label="Rehacer (Ctrl+Shift+Z)"><i data-lucide="redo-2"></i></button>
+    <button class="btn" id="newBtn"><i data-lucide="sparkles"></i><span class="lbl">Generar</span></button>
+    <button class="btn" id="openBtn"><i data-lucide="folder-open"></i><span class="lbl">Abrir</span></button>
+    <button class="btn" id="saveBtn"><i data-lucide="save"></i><span class="lbl">Guardar</span></button>
+    <button class="btn primary" id="exportBtn"><i data-lucide="download"></i><span class="lbl">Exportar WAV</span></button>
+  </div>
+</header>
+
+<div class="body">
+  <aside class="side">
+    <div class="side-sec" style="padding-bottom:8px">
+      <p class="over">Patrones
+        <span class="row">
+          <button class="btn ghost sm icon" id="pNew" aria-label="Nuevo patron"><i data-lucide="plus"></i></button>
+          <button class="btn ghost sm icon" id="pDup" aria-label="Duplicar patron"><i data-lucide="copy"></i></button>
+          <button class="btn ghost sm icon" id="pDel" aria-label="Borrar patron"><i data-lucide="trash-2"></i></button>
+        </span>
+      </p>
+    </div>
+    <ul class="plist" id="plist" role="listbox" aria-label="Patrones"></ul>
+    <div class="side-sec pedit">
+      <p class="over">Patrón seleccionado</p>
+      <input type="text" id="pName" aria-label="Nombre del patron">
+      <div class="row" style="justify-content:space-between">
+        <span style="font-size:13px;color:var(--text-2)">Pasos</span>
+        <div class="seg sm" id="pLen" role="group" aria-label="Longitud">
+          <button data-len="16">16</button><button data-len="32">32</button><button data-len="64">64</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="tabs">
+      <div class="seg" role="tablist">
+        <button data-tab="rack" aria-pressed="true">Channel Rack</button>
+        <button data-tab="piano" aria-pressed="false">Piano Roll</button>
+        <button data-tab="playlist" aria-pressed="false">Playlist</button>
+        <button data-tab="mixer" aria-pressed="false">Mezclador</button>
+      </div>
+      <div class="row" id="tabTools"></div>
+    </div>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span id="status"></span>
+  <span class="grow"></span>
+  <span class="m">Pico<b class="num" id="mPeak">–</b></span>
+  <span class="m">RMS<b class="num" id="mRms">–</b></span>
+  <span class="m">Limitador<b class="num" id="mLim">–</b></span>
+  <span class="m">Recortes<b class="num" id="mClip">–</b></span>
+</footer>
+
+<dialog id="genDlg">
+  <form method="dialog">
+    <h2>Generar beat</h2>
+    <p class="sub">Crea un proyecto nuevo y editable. Puedes deshacerlo con Ctrl+Z.</p>
+    <label>Estilo
+      <select id="gStyle">
+        <option value="reggaeton-oscuro">Reguetón oscuro</option>
+        <option value="perreo-futurista">Perreo futurista</option>
+        <option value="reggaeton-melodico">Reguetón melódico</option>
+      </select></label>
+    <div class="grid2">
+      <label>Tonalidad<select id="gKey"></select></label>
+      <label>BPM<input id="gBpm" type="number" min="50" max="200" value="94"></label>
+      <label>Semilla<input id="gSeed" type="number" min="0"></label>
+    </div>
+    <div class="foot">
+      <button class="btn" value="cancel">Cancelar</button>
+      <button class="btn primary" value="ok" id="gGo">Generar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="openDlg">
+  <h2>Abrir proyecto</h2>
+  <p class="sub">Proyectos guardados en la carpeta projects/.</p>
+  <ul class="files" id="files"></ul>
+  <div class="foot"><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></div>
+</dialog>
+
+<aside class="drawer" id="drawer" aria-label="Instrumento" hidden></aside>
+
+<dialog id="addDlg">
+  <form method="dialog">
+    <h2>Añadir canal</h2>
+    <p class="sub">Instrumento sintetizado por el motor. Aparece vacío en todos los patrones.</p>
+    <label>Instrumento<select id="aInst"></select></label>
+    <label>Nombre<input id="aName" type="text" maxlength="24" placeholder="Opcional"></label>
+    <div class="foot"><button class="btn" value="cancel">Cancelar</button><button class="btn primary" value="ok">Añadir</button></div>
+  </form>
+</dialog>
+
+<audio id="audio" preload="auto"></audio>
+<script src="/schema.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

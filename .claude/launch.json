@@ -1,0 +1,98 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ghosted-landing",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "serve.js"
+      ],
+      "cwd": "/home/adrian/Escritorio/Adrian/ghosted-work/Ghosted-Landing",
+      "port": 3000
+    },
+    {
+      "name": "seedance-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "server.js"
+      ],
+      "cwd": "/home/adrian/Escritorio/Adrian/seedance-studio",
+      "port": 5178
+    },
+    {
+      "name": "ghoosted-app",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5190",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "cwd": "/home/adrian/Escritorio/Adrian/ghosted-work/Ghosted-App/web",
+      "port": 5190
+    },
+    {
+      "name": "pampas-pricing",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5201",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "cwd": "/home/adrian/Escritorio/Adrian/pampas-pricing",
+      "port": 5201
+    },
+    {
+      "name": "gev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 4173,
+      "cwd": "/home/adrian/Escritorio/Adrian/gods-eye-view"
+    },
+    {
+      "name": "datastriker-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "cwd": "datastriker/web",
+      "port": 3000
+    },
+    {
+      "name": "datastriker-prod",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3100"
+      ],
+      "cwd": "datastriker/web",
+      "port": 3100
+    },
+    {
+      "name": "estudio",
+      "runtimeExecutable": "/home/adrian/Escritorio/Adrian/mi-suno/ACE-Step-1.5/.venv/bin/python",
+      "runtimeArgs": [
+        "/home/adrian/Escritorio/Adrian/mi-suno/estudio/app/server.py"
+      ],
+      "port": 7860
+    },
+    {
+      "name": "nocturna",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "app/server.js"
+      ],
+      "cwd": "/home/adrian/Escritorio/Adrian/nocturna-daw",
+      "port": 5230
+    }
+  ]
+}
